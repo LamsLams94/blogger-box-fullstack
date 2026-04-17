@@ -1,11 +1,27 @@
-# Plateforme Blogger Box - Projet Fullstack
+# Projet Blogger Box - Web Programming
 
-Cette plateforme est divisée en deux parties distinctes pour faciliter la correction :
+## Informations Étudiant
+- **Nom** : Betraoui
+- **Prénom** :  Mohamed
+- **Groupe** : M1 Miage en Alternance - Groupe 1
 
-### 1. Frontend (Angular)
-- **Dossier** : `./frontend`
-- **Technologies** : Angular, Bootstrap, Reactive Forms
+---
 
-### 2. Backend (Spring Boot)
+## Structure du Projet (Monorepo)
+Ce dépôt contient l'intégralité de l'application :
+
+### 1. Backend (Java / Spring Boot)
 - **Dossier** : `./backend`
-- **Technologies** : Java 21, Spring Data JPA, PostgreSQL, Swagger
+- **Technos** : Java 21, Spring Boot 3, JPA, PostgreSQL (Supabase)
+- **Documentation** : Swagger accessible via `http://localhost:8080/swagger-ui/index.html`
+
+### 2. Frontend (Angular)
+- **Dossier** : `./frontend`
+- **Technos** : Angular 17+, Bootstrap, Reactive Forms
+- **Commande** : `ng serve` pour lancer le site sur le port 4200
+
+---
+
+## Instructions pour les professeurs
+- **Elie ABI HANNA DAHER** : La partie Backend se trouve dans le dossier `/backend`.
+- **Bilal EL CHAMI** : La partie Frontend se trouve dans le dossier `/frontend`.
