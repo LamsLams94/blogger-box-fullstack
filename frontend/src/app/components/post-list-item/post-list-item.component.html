@@ -1,0 +1,12 @@
+<article class="card border-0 rounded-4 mb-4 p-4 text-start bg-white article-card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span class="badge bg-light text-dark px-3 py-2 rounded-pill fw-medium border">
+        {{ post.category.name }}
+      </span>
+      <small class="text-muted fw-medium">{{ post.createdDate | date:'mediumDate' }}</small>
+    </div>
+    <h2 class="card-title fw-bold mb-3" style="font-size: 1.8rem; letter-spacing: -0.5px;">{{ post.title }}</h2>
+    <p class="card-text fs-5 lh-base" style="color: #515154;">{{ post.content }}</p>
+  </div>
+</article>

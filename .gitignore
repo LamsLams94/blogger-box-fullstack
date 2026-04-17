@@ -1,0 +1,8 @@
+# Dossiers générés et lourds à ignorer
+**/node_modules/
+**/target/
+**/.angular/
+**/.vscode/
+**/.idea/
+*.class
+**/dist/

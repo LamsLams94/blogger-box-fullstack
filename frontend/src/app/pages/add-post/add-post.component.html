@@ -1,0 +1,55 @@
+<div class="card border-0 rounded-4 p-4 p-md-5 bg-white mx-auto shadow-sm" style="max-width: 800px; margin-top: 2rem;">
+  <h2 class="fw-bold mb-4" style="letter-spacing: -0.5px;">Blogger-Box</h2>
+
+  <form [formGroup]="postForm" (ngSubmit)="onSubmit()" autocomplete="off">
+    
+    <div class="mb-4">
+      <label class="form-label fw-medium">Title:</label>
+      <input type="text" class="form-control" formControlName="title"
+             [class.is-invalid]="title?.invalid && title?.touched"
+             [class.is-valid]="title?.valid && title?.touched">
+      @if (title?.invalid && title?.touched) {
+        <div class="invalid-feedback">
+          @if (title?.errors?.['required']) { <div>Title is required</div> }
+          @if (title?.errors?.['minlength']) { <div>Title should be 5 characters or more</div> }
+          @if (title?.errors?.['maxlength']) { <div>Title should not exceed 150 characters</div> }
+        </div>
+      }
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-medium">Category:</label>
+      <select class="form-select" formControlName="categoryId"
+              [class.is-invalid]="categoryId?.invalid && categoryId?.touched"
+              [class.is-valid]="categoryId?.valid && categoryId?.touched">
+        <option value="" disabled selected></option>
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+      @if (categoryId?.invalid && categoryId?.touched) {
+        <div class="invalid-feedback">
+          @if (categoryId?.errors?.['required']) { <div>Category is required</div> }
+        </div>
+      }
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-medium">Content:</label>
+      <textarea class="form-control" formControlName="content" rows="6"
+                [class.is-invalid]="content?.invalid && content?.touched"
+                [class.is-valid]="content?.valid && content?.touched"></textarea>
+      @if (content?.invalid && content?.touched) {
+        <div class="invalid-feedback">
+          @if (content?.errors?.['required']) { <div>Content is required</div> }
+          @if (content?.errors?.['maxlength']) { <div>Post content should not exceed 2500 characters</div> }
+        </div>
+      }
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mt-4">
+      <button type="button" class="btn btn-outline-secondary px-4 py-2" (click)="router.navigate(['/'])">Close</button>
+      <button type="submit" class="btn btn-success px-4 py-2">Post message</button>
+    </div>
+  </form>
+</div>

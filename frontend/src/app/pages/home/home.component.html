@@ -1,0 +1,17 @@
+<header class="text-center mb-5 pb-4">
+  <h1 class="display-4 fw-bolder" style="letter-spacing: -1.5px;">Pensées & Découvertes.</h1>
+  <p class="lead text-muted mt-3 fs-4">L'essentiel sur le Football, la Politique et les Jeux vidéo.</p>
+</header>
+
+<section>
+  @if (posts.length > 0) {
+    @for (post of posts; track post.id) {
+      <app-post-list-item [post]="post"></app-post-list-item>
+    }
+  } @else {
+    <div class="text-center py-5">
+      <div class="spinner-border text-secondary mb-3" role="status"></div>
+      <p class="text-muted fs-5">Chargement de vos articles...</p>
+    </div>
+  }
+</section>
